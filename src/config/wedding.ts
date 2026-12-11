@@ -40,7 +40,7 @@ export const wedding = {
     en: "No. 13 Hoàng Văn Thụ, Cư Bao Ward, Đắk Lắk Province",
     vi: "Số 13 Hoàng Văn Thụ, Phường Cư Bao, Tỉnh Đắk Lắk",
   },
-  groomMapsUrl: "https://maps.google.com/?q=13+Hoàng+Văn+Thụ,+Phường+Cư+Bao,+Buôn+Ma+Thuột,+Đắk+Lắk",
+  groomMapsUrl: "https://maps.app.goo.gl/2yLDbZFzkojruVAv5?g_st=ifm",
   coverHint: {
     en: "A little moment is waiting for you",
     vi: "Một khoảnh khắc nhỏ đang chờ bạn",
@@ -98,7 +98,6 @@ export const wedding = {
     },
     {
       name: "story-3",
-      // date: { en: "October 2024", vi: "Tháng 10, 2024" },
       title: { en: "The question", vi: "Câu hỏi" },
       caption: {
         en: "She said yes. The sunset pretended it planned the whole thing.",
@@ -107,7 +106,6 @@ export const wedding = {
     },
     {
       name: "story-4",
-      // date: { en: "June 2027", vi: "Tháng 6, 2027" },
       title: { en: "Our next chapter", vi: "Chương tiếp theo" },
       caption: {
         en: "We cannot wait to celebrate this beginning with our favorite people.",
@@ -144,7 +142,7 @@ export const wedding = {
       date: { en: "Saturday, January 9, 2027", vi: "Thứ Bảy, 9 tháng 1, 2027" },
       items: [
         {
-          time: "",
+          time: "11:30",
           label: { en: "Wedding banquet", vi: "Tiệc cưới" },
           note: null,
         },
@@ -170,8 +168,8 @@ export const wedding = {
     {
       q: { en: "When should I arrive?", vi: "Tôi nên đến vào lúc nào?" },
       a: {
-          en: "We recommend arriving by 10:30 so you have time to settle in before the ceremony begins at 11:00.",
-          vi: "Chúng mình khuyên bạn đến trước 10:30 để có thời gian ổn định chỗ ngồi trước khi lễ cưới bắt đầu lúc 11:00.",
+        en: "We recommend arriving by 10:30 so you have time to settle in before the ceremony begins at 11:00.",
+        vi: "Chúng mình khuyên bạn đến trước 10:30 để có thời gian ổn định chỗ ngồi trước khi lễ cưới bắt đầu lúc 11:00.",
       },
     },
     {
