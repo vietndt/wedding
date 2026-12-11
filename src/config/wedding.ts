@@ -35,11 +35,12 @@ export const wedding = {
     en: "22 Hiep Binh Street, Hiep Binh, Ho Chi Minh City",
     vi: "22 Đ. Hiệp Bình, Hiệp Bình, Hồ Chí Minh",
   },
-  dressCode: {
-    en: "Garden formal · ivory, sage & soft neutrals",
-    vi: "Trang phục lịch sự · Gam màu ngà, xanh sage và sắc trung tính",
-  },
   mapsUrl: "https://maps.app.goo.gl/vCWewJnLndw3upoj7",
+  groomAddress: {
+    en: "No. 13 Hoàng Văn Thụ, Cư Bao Ward, Đắk Lắk Province",
+    vi: "Số 13 Hoàng Văn Thụ, Phường Cư Bao, Tỉnh Đắk Lắk",
+  },
+  groomMapsUrl: "https://maps.google.com/?q=13+Hoàng+Văn+Thụ,+Phường+Cư+Bao,+Buôn+Ma+Thuột,+Đắk+Lắk",
   coverHint: {
     en: "A little moment is waiting for you",
     vi: "Một khoảnh khắc nhỏ đang chờ bạn",
@@ -122,6 +123,33 @@ export const wedding = {
     { time: "10:30", label: { en: "Guest arrival", vi: "Đón khách" } },
     { time: "11:00", label: { en: "Ceremony", vi: "Lễ cưới" } },
     { time: "11:30", label: { en: "Party & music", vi: "Tiệc cưới & ca nhạc" } },
+  ],
+  scheduleGroomDays: [
+    {
+      date: { en: "Friday, January 8, 2027", vi: "Thứ Sáu, 8 tháng 1, 2027" },
+      items: [
+        {
+          time: "17:30",
+          label: { en: "Wedding ceremony", vi: "Lễ cưới" },
+          note: { en: "Vinh Quang Parish Church, Buon Ma Thuot Diocese", vi: "Nhà thờ Giáo xứ Vinh Quang, Giáo phận Buôn Ma Thuột" },
+        },
+        {
+          time: "18:30",
+          label: { en: "Intimate reception", vi: "Tiệc thân mật" },
+          note: null,
+        },
+      ],
+    },
+    {
+      date: { en: "Saturday, January 9, 2027", vi: "Thứ Bảy, 9 tháng 1, 2027" },
+      items: [
+        {
+          time: "",
+          label: { en: "Wedding banquet", vi: "Tiệc cưới" },
+          note: null,
+        },
+      ],
+    },
   ],
   faqTitle: { en: "A few helpful answers", vi: "Một vài câu hỏi thường gặp" },
   faq: [

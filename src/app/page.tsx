@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { galleryNames, Language, wedding } from "@/config/wedding";
 
 type PhotoSlotProps = {
@@ -77,11 +77,27 @@ function CoupleGif() {
   );
 }
 
+function OrnamentDivider() {
+  return (
+    <div className="ornament-divider" aria-hidden="true">
+      <svg width="150" height="16" viewBox="0 0 150 16" fill="none">
+        <ellipse cx="14" cy="8" rx="12" ry="5.5" fill="currentColor" fillOpacity="0.14" transform="rotate(-6 14 8)"/>
+        <line x1="29" y1="8" x2="62" y2="8" stroke="currentColor" strokeWidth="0.65" strokeOpacity="0.3"/>
+        <path d="M67,8 L75,1.5 L83,8 L75,14.5 Z" stroke="currentColor" strokeWidth="1" strokeOpacity="0.4" fill="currentColor" fillOpacity="0.07"/>
+        <circle cx="75" cy="8" r="1.6" fill="currentColor" fillOpacity="0.5"/>
+        <line x1="88" y1="8" x2="121" y2="8" stroke="currentColor" strokeWidth="0.65" strokeOpacity="0.3"/>
+        <ellipse cx="136" cy="8" rx="12" ry="5.5" fill="currentColor" fillOpacity="0.14" transform="rotate(6 136 8)"/>
+      </svg>
+    </div>
+  );
+}
+
 function SectionTitle({ eyebrow, title }: { eyebrow?: string; title: string }) {
   return (
     <header className="section-heading">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2>{title}</h2>
+      <OrnamentDivider />
     </header>
   );
 }
@@ -260,7 +276,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="story section reveal" id="story">
+        <section className="story section reveal invite-section" id="story">
           <SectionTitle eyebrow={language === "en" ? "A little history" : "Một chút ký ức"} title={t(wedding.storyTitle)} />
           <div className="story-grid">
             {wedding.story.map((moment, index) => (
@@ -277,7 +293,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="details section reveal" id="details">
+        <section className="details section reveal invite-section" id="details">
           <SectionTitle eyebrow={language === "en" ? "The wedding day" : "Ngày cưới"} title={t(wedding.detailsTitle)} />
           <div className="countdown" aria-label={t(wedding.countdown)}>
             {[
@@ -305,15 +321,37 @@ export default function Home() {
           </div>
 
           <div className="schedule-grid">
-            <div>
-              <p className="eyebrow">{language === "en" ? "Dress code" : "Trang phục"}</p>
-              <h3>{t(wedding.dressCode)}</h3>
+            <div className="schedule-col">
+              <p className="eyebrow">{language === "en" ? "Bride's side" : "Nhà gái"}</p>
+              <ol>
+                {wedding.schedule.map((item) => (
+                  <li key={item.time}><time>{item.time}</time><span>{t(item.label)}</span></li>
+                ))}
+              </ol>
             </div>
-            <ol>
-              {wedding.schedule.map((item) => (
-                <li key={item.time}><time>{item.time}</time><span>{t(item.label)}</span></li>
-              ))}
-            </ol>
+            <div className="schedule-col">
+              <p className="eyebrow">{language === "en" ? "Groom's side" : "Nhà trai"}</p>
+              <p className="schedule-col-address">{t(wedding.groomAddress)}</p>
+              <ol>
+                {wedding.scheduleGroomDays.map((day) => (
+                  <React.Fragment key={t(day.date)}>
+                    <li className="schedule-date-header">{t(day.date)}</li>
+                    {day.items.map((item) => (
+                      <li key={item.time || t(item.label)}>
+                        <time>{item.time}</time>
+                        <span>
+                          {t(item.label)}
+                          {item.note && <small className="schedule-note">{t(item.note)}</small>}
+                        </span>
+                      </li>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </ol>
+              <a className="button schedule-col-map" href={wedding.groomMapsUrl} target="_blank" rel="noreferrer">
+                {language === "en" ? "Open in Google Maps" : "Mở trong Google Maps"} ↗
+              </a>
+            </div>
           </div>
         </section>
 
