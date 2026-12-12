@@ -272,12 +272,12 @@ export default function Home() {
             <div className="hero-couple"><CoupleGif /></div>
             <p className="hero-venue">{t(wedding.venue)}</p>
             <p className="tagline">{t(wedding.tagline)}</p>
-            <a className="text-link" href="#fun-story">{language === "en" ? "Our little story" : "Câu chuyện nhỏ"} <span>↓</span></a>
+            <a className="text-link" href="#fun-story">{language === "en" ? "Our story" : "Câu chuyện của chúng mình"} <span>↓</span></a>
           </div>
         </section>
 
         <section className="story section reveal invite-section" id="story">
-          <SectionTitle eyebrow={language === "en" ? "A little history" : "Một chút ký ức"} title={t(wedding.storyTitle)} />
+          <SectionTitle eyebrow={language === "en" ? "How we got here" : "Hành trình của chúng mình"} title={t(wedding.storyTitle)} />
           <div className="story-grid">
             {wedding.story.map((moment, index) => (
               <article className="story-card" key={moment.name}>
@@ -314,28 +314,26 @@ export default function Home() {
               <p>{t(wedding.date)}</p>
               <p>{wedding.ceremonyTime}</p>
               <address>{t(wedding.address)}</address>
-              <a className="button" href={wedding.mapsUrl} target="_blank" rel="noreferrer">
-                {language === "en" ? "Open in Google Maps" : "Mở trong Google Maps"} ↗
-              </a>
-            </div>
-          </div>
-
-          <div className="schedule-grid">
-            <div className="schedule-col">
-              <p className="eyebrow">{language === "en" ? "Bride's side" : "Nhà gái"}</p>
-              <ol>
+              <ol className="venue-schedule">
                 {wedding.schedule.map((item) => (
                   <li key={item.time}><time>{item.time}</time><span>{t(item.label)}</span></li>
                 ))}
               </ol>
+              <a className="button" href={wedding.mapsUrl} target="_blank" rel="noreferrer">
+                {language === "en" ? "View on Google Maps" : "Xem trên Google Maps"} ↗
+              </a>
             </div>
-            <div className="schedule-col">
+          </div>
+
+          <div className="details-grid details-grid--groom">
+            <div className="venue-info">
               <p className="eyebrow">{language === "en" ? "Groom's side" : "Nhà trai"}</p>
-              <p className="schedule-col-address">{t(wedding.groomAddress)}</p>
-              <ol>
+              <h3>{t(wedding.groomVenueTitle)}</h3>
+              <address>{t(wedding.groomAddress)}</address>
+              <ol className="venue-schedule">
                 {wedding.scheduleGroomDays.map((day) => (
                   <React.Fragment key={t(day.date)}>
-                    <li className="schedule-date-header">{t(day.date)}</li>
+                    <li className="venue-schedule-date">{t(day.date)}</li>
                     {day.items.map((item) => (
                       <li key={item.time || t(item.label)}>
                         <time>{item.time}</time>
@@ -348,16 +346,37 @@ export default function Home() {
                   </React.Fragment>
                 ))}
               </ol>
-              <a className="button schedule-col-map" href={wedding.groomMapsUrl} target="_blank" rel="noreferrer">
-                {language === "en" ? "Open in Google Maps" : "Mở trong Google Maps"} ↗
+              <a className="button" href={wedding.groomMapsUrl} target="_blank" rel="noreferrer">
+                {language === "en" ? "View on Google Maps" : "Xem trên Google Maps"} ↗
               </a>
             </div>
+            <div className="venue-photo">
+              <PhotoSlot name="groom-venue" url={wedding.photos["groom-venue"]} />
+            </div>
+          </div>
+        </section>
+
+        <section className="video-section section reveal" id="film">
+          <SectionTitle
+            eyebrow={language === "en" ? "Before the big day" : "Trước ngày trọng đại"}
+            title={t(wedding.videoTitle)}
+          />
+          <p className="video-intro">{t(wedding.videoIntro)}</p>
+          <div className="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/5b7OIRJpsbY?si=7RmqaX4px69zrwtm"
+              title={t(wedding.videoTitle)}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              loading="lazy"
+            />
           </div>
         </section>
 
         <section className="fun-story section reveal" id="fun-story">
           <SectionTitle
-            eyebrow={language === "en" ? "The unofficial highlights" : "Những khoảnh khắc vui"}
+            eyebrow={language === "en" ? "A few little highlights" : "Những mẩu chuyện nhỏ"}
             title={t(wedding.funStoryTitle)}
           />
           <p className="fun-story-intro">{t(wedding.funStoryIntro)}</p>
@@ -389,10 +408,10 @@ export default function Home() {
         </section>
 
         <section className="gallery section reveal" id="gallery">
-          <SectionTitle eyebrow={language === "en" ? "Through the years" : "Theo năm tháng"} title={t(wedding.galleryTitle)} />
+          <SectionTitle eyebrow={language === "en" ? "Through the years" : "Theo từng khoảnh khắc"} title={t(wedding.galleryTitle)} />
           <div className="gallery-grid">
             {galleryNames.map((name) => (
-              <button key={name} type="button" onClick={() => setLightbox(name)} aria-label={`Open photo ${name}`}>
+              <button key={name} type="button" onClick={() => setLightbox(name)} aria-label={language === "en" ? "Open photo" : "Mở ảnh"}>
                 <PhotoSlot name={name} url={wedding.photos[name]} />
               </button>
             ))}

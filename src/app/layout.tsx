@@ -24,9 +24,38 @@ const dancing = Dancing_Script({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Cúc & Việt | Wedding",
-  description: "Join us for a beautiful celebration on June 12, 2027.",
+  description:
+    "Join us to celebrate the wedding of Cúc & Việt on Sunday, December 27, 2026 at Claris Wedding Palace, Ho Chi Minh City.",
+  openGraph: {
+    title: "You're invited — Cúc & Việt",
+    description:
+      "We're getting married! Join us on Sunday, December 27, 2026 at Claris Wedding Palace, Ho Chi Minh City.",
+    url: "/",
+    siteName: "Cúc & Việt Wedding",
+    images: [
+      {
+        url: "/images/DHF08056.jpeg",
+        width: 1600,
+        height: 1066,
+        alt: "Cúc & Việt",
+      },
+    ],
+    locale: "vi_VN",
+    alternateLocale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "You're invited — Cúc & Việt",
+    description:
+      "We're getting married! Join us on Sunday, December 27, 2026 at Claris Wedding Palace, Ho Chi Minh City.",
+    images: ["/images/DHF08056.jpeg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

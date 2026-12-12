@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="8" fill="#3d2c35"/>
+  <text
+    x="24" y="30"
+    text-anchor="middle"
+    font-family="Georgia, 'Palatino Linotype', serif"
+    font-size="15"
+    font-style="italic"
+    font-weight="600"
+    fill="#c8a87c"
+    letter-spacing="1"
+  >C&#38;V</text>
+</svg>
