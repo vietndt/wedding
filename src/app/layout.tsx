@@ -24,7 +24,7 @@ const dancing = Dancing_Script({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wedding.finez.org";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     siteName: "Cúc & Việt Wedding",
     images: [
       {
-        url: "/images/DHF08056.jpeg",
-        width: 1600,
-        height: 1066,
+        url: "/images/gallery-4.jpeg",
+        width: 1067,
+        height: 1600,
         alt: "Cúc & Việt",
       },
     ],
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     title: "You're invited — Cúc & Việt",
     description:
       "We're getting married! Join us on Sunday, December 27, 2026 at Claris Wedding Palace, Ho Chi Minh City.",
-    images: ["/images/DHF08056.jpeg"],
+    images: ["/images/gallery-4.jpeg"],
   },
 };
 

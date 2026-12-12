@@ -106,6 +106,7 @@ export default function Home() {
   const [language, setLanguage] = useState<Language>("vi");
   const [opened, setOpened] = useState(false);
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [isGroomCountdown, setIsGroomCountdown] = useState(false);
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   useEffect(() => {
@@ -147,8 +148,13 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const brideTime = new Date(wedding.dateISO).getTime();
+    const groomTime = new Date(wedding.groomDateISO).getTime();
     const update = () => {
-      const distance = Math.max(0, new Date(wedding.dateISO).getTime() - Date.now());
+      const past = Date.now() >= brideTime;
+      const target = past ? groomTime : brideTime;
+      const distance = Math.max(0, target - Date.now());
+      setIsGroomCountdown(past);
       setCountdown({
         days: Math.floor(distance / 86400000),
         hours: Math.floor((distance / 3600000) % 24),
@@ -295,7 +301,7 @@ export default function Home() {
 
         <section className="details section reveal invite-section" id="details">
           <SectionTitle eyebrow={language === "en" ? "The wedding day" : "Ngày cưới"} title={t(wedding.detailsTitle)} />
-          <div className="countdown" aria-label={t(wedding.countdown)}>
+          <div className="countdown" aria-label={t(isGroomCountdown ? wedding.countdownGroom : wedding.countdown)}>
             {[
               [countdown.days, language === "en" ? "Days" : "Ngày"],
               [countdown.hours, language === "en" ? "Hours" : "Giờ"],

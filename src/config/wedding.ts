@@ -23,6 +23,7 @@ export const wedding = {
     "groom-venue": "/images/groom-venue.jpeg",
   },
   dateISO: "2026-12-27T11:00:00+07:00",
+  groomDateISO: "2027-01-09T11:00:00+07:00",
   date: {
     en: "Sunday, Dec 27, 2026",
     vi: "Chủ Nhật, 27 tháng 12, 2026",
@@ -114,7 +115,8 @@ export const wedding = {
     },
   ],
   detailsTitle: { en: "Celebrate with us", vi: "Hãy cùng chúng mình" },
-  countdown: { en: "Until we say, \"I do\"", vi: "Đếm ngược đến khoảnh khắc chúng mình nói “Vâng, mình đồng ý”" },
+  countdown: { en: "Until we say 'I do'", vi: 'Đếm ngược đến khoảnh khắc chúng mình nói \u201cVâng, mình đồng ý\u201d' },
+  countdownGroom: { en: "Until the Đắk Lắk celebration", vi: "Cho đến lễ cưới tại Đắk Lắk" },
   ceremony: { en: "Ceremony", vi: "Lễ cưới" },
   reception: { en: "Reception", vi: "Tiệc mừng" },
   schedule: [
@@ -142,7 +144,7 @@ export const wedding = {
       date: { en: "Saturday, January 9, 2027", vi: "Thứ Bảy, 9 tháng 1, 2027" },
       items: [
         {
-          time: "11:30",
+          time: "11:00",
           label: { en: "Wedding banquet", vi: "Tiệc cưới" },
           note: null,
         },
