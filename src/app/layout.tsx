@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description:
     "Join us to celebrate the wedding of Cúc & Việt on Sunday, December 27, 2026 at Claris Wedding Palace, Ho Chi Minh City.",
   openGraph: {
-    title: "You're invited — Cúc & Việt",
+    title: "You're invited! Cúc & Việt",
     description:
       "We're getting married! Join us on Sunday, December 27, 2026 at Claris Wedding Palace, Ho Chi Minh City.",
     url: "/",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "You're invited — Cúc & Việt",
+    title: "You're invited! Cúc & Việt",
     description:
       "We're getting married! Join us on Sunday, December 27, 2026 at Claris Wedding Palace, Ho Chi Minh City.",
     images: ["/images/gallery-4.jpeg"],

@@ -85,7 +85,7 @@ export const wedding = {
       name: "story-1",
       title: { en: "The first hello", vi: "Lời chào đầu tiên" },
       caption: {
-        en: "One coffee turned into three hours—and a very delayed train.",
+        en: "One coffee turned into three hours and a very delayed train.",
         vi: "Một tách cà phê kéo dài ba tiếng, cùng với một chuyến tàu lỡ.",
       },
     },
@@ -154,8 +154,8 @@ export const wedding = {
   faqTitle: { en: "A few helpful answers", vi: "Một vài câu hỏi thường gặp" },
   videoTitle: { en: "Our engagement film", vi: "Video đính hôn của chúng mình" },
   videoIntro: {
-    en: "A quiet afternoon before the celebrations began — a little window into how we got here.",
-    vi: "Một buổi chiều bình yên trước tất cả những niềm vui — khoảnh khắc nhỏ ghi lại hành trình của chúng mình.",
+    en: "A quiet afternoon before the celebrations began a little window into how we got here.",
+    vi: "Một buổi chiều bình yên trước tất cả những niềm vui khoảnh khắc nhỏ ghi lại hành trình của chúng mình.",
   },
   faq: [
     {

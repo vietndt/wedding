@@ -371,7 +371,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
 .section-heading .eyebrow { color: var(--sage-dark); font-weight: 700; }
 
-/* Ornament divider — leaf ◇ leaf */
+/* Ornament divider - leaf ◇ leaf */
 .ornament-divider {
   display: flex;
   justify-content: center;
@@ -388,7 +388,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   background-size: 28px 28px;
 }
 
-/* Invitation card corner marks — diagonal (top-left & bottom-right) */
+/* Invitation card corner marks - diagonal (top-left & bottom-right) */
 .invite-section { position: relative; overflow: visible; }
 .invite-section::before {
   content: "";
