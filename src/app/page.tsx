@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { galleryNames, Language, wedding } from "@/config/wedding";
 
 type PhotoSlotProps = {
@@ -102,11 +103,17 @@ function SectionTitle({ eyebrow, title }: { eyebrow?: string; title: string }) {
   );
 }
 
-export default function Home() {
-  const [language, setLanguage] = useState<Language>("vi");
+function HomeInner() {
+  const searchParams = useSearchParams();
+  const groomOnly = searchParams.get("side") === "groom";
+  const langParam = searchParams.get("lang");
+
+  const [language, setLanguage] = useState<Language>(() =>
+    langParam === "en" || langParam === "vi" ? langParam : "vi"
+  );
   const [opened, setOpened] = useState(false);
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  const [isGroomCountdown, setIsGroomCountdown] = useState(false);
+  const [isGroomCountdown, setIsGroomCountdown] = useState(groomOnly);
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   useEffect(() => {
@@ -151,21 +158,32 @@ export default function Home() {
     const brideTime = new Date(wedding.dateISO).getTime();
     const groomTime = new Date(wedding.groomDateISO).getTime();
     const update = () => {
-      const past = Date.now() >= brideTime;
-      const target = past ? groomTime : brideTime;
-      const distance = Math.max(0, target - Date.now());
-      setIsGroomCountdown(past);
-      setCountdown({
-        days: Math.floor(distance / 86400000),
-        hours: Math.floor((distance / 3600000) % 24),
-        minutes: Math.floor((distance / 60000) % 60),
-        seconds: Math.floor((distance / 1000) % 60),
-      });
+      if (groomOnly) {
+        const distance = Math.max(0, groomTime - Date.now());
+        setIsGroomCountdown(true);
+        setCountdown({
+          days: Math.floor(distance / 86400000),
+          hours: Math.floor((distance / 3600000) % 24),
+          minutes: Math.floor((distance / 60000) % 60),
+          seconds: Math.floor((distance / 1000) % 60),
+        });
+      } else {
+        const past = Date.now() >= brideTime;
+        const target = past ? groomTime : brideTime;
+        const distance = Math.max(0, target - Date.now());
+        setIsGroomCountdown(past);
+        setCountdown({
+          days: Math.floor(distance / 86400000),
+          hours: Math.floor((distance / 3600000) % 24),
+          minutes: Math.floor((distance / 60000) % 60),
+          seconds: Math.floor((distance / 1000) % 60),
+        });
+      }
     };
     update();
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [groomOnly]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -273,10 +291,10 @@ export default function Home() {
             <PhotoSlot name="hero" url={wedding.photos.hero} priority />
           </div>
           <div className="hero-content">
-            <p className="eyebrow">{t(wedding.date)}</p>
+            <p className="eyebrow">{groomOnly ? t(wedding.scheduleGroomDays[1].date) : t(wedding.date)}</p>
             <h1>{t(wedding.couple)}</h1>
             <div className="hero-couple"><CoupleGif /></div>
-            <p className="hero-venue">{t(wedding.venue)}</p>
+            <p className="hero-venue">{groomOnly ? t(wedding.groomVenueTitle) : t(wedding.venue)}</p>
             <p className="tagline">{t(wedding.tagline)}</p>
             <a className="text-link" href="#fun-story">{language === "en" ? "Our story" : "Câu chuyện của chúng mình"} <span>↓</span></a>
           </div>
@@ -300,7 +318,10 @@ export default function Home() {
         </section>
 
         <section className="details section reveal invite-section" id="details">
-          <SectionTitle eyebrow={language === "en" ? "The wedding day" : "Ngày cưới"} title={t(wedding.detailsTitle)} />
+          <SectionTitle eyebrow={groomOnly
+            ? (language === "en" ? "Groom's celebration" : "Tiệc nhà trai")
+            : (language === "en" ? "The wedding day" : "Ngày cưới")
+          } title={t(wedding.detailsTitle)} />
           <div className="countdown" aria-label={t(isGroomCountdown ? wedding.countdownGroom : wedding.countdown)}>
             {[
               [countdown.days, language === "en" ? "Days" : "Ngày"],
@@ -312,6 +333,7 @@ export default function Home() {
             ))}
           </div>
 
+          {!groomOnly && (
           <div className="details-grid">
             <div className="venue-photo"><PhotoSlot name="venue" url={wedding.photos.venue} /></div>
             <div className="venue-info">
@@ -330,6 +352,7 @@ export default function Home() {
               </a>
             </div>
           </div>
+          )}
 
           <div className="details-grid details-grid--groom">
             <div className="venue-info">
@@ -440,5 +463,13 @@ export default function Home() {
         </footer>
       </main>
     </>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense>
+      <HomeInner />
+    </Suspense>
   );
 }
