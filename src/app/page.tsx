@@ -81,13 +81,13 @@ function CoupleGif() {
 function OrnamentDivider() {
   return (
     <div className="ornament-divider" aria-hidden="true">
-      <svg width="150" height="16" viewBox="0 0 150 16" fill="none">
-        <ellipse cx="14" cy="8" rx="12" ry="5.5" fill="currentColor" fillOpacity="0.14" transform="rotate(-6 14 8)"/>
-        <line x1="29" y1="8" x2="62" y2="8" stroke="currentColor" strokeWidth="0.65" strokeOpacity="0.3"/>
-        <path d="M67,8 L75,1.5 L83,8 L75,14.5 Z" stroke="currentColor" strokeWidth="1" strokeOpacity="0.4" fill="currentColor" fillOpacity="0.07"/>
-        <circle cx="75" cy="8" r="1.6" fill="currentColor" fillOpacity="0.5"/>
-        <line x1="88" y1="8" x2="121" y2="8" stroke="currentColor" strokeWidth="0.65" strokeOpacity="0.3"/>
-        <ellipse cx="136" cy="8" rx="12" ry="5.5" fill="currentColor" fillOpacity="0.14" transform="rotate(6 136 8)"/>
+      <svg width="200" height="22" viewBox="0 0 200 22" fill="none">
+        <circle cx="18" cy="11" r="9" fill="currentColor" fillOpacity="0.15" />
+        <line x1="31" y1="11" x2="88" y2="11" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.3" />
+        <path d="M88,11 L100,1 L112,11 L100,21 Z" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.4" fill="currentColor" fillOpacity="0.08" />
+        <circle cx="100" cy="11" r="2.2" fill="currentColor" fillOpacity="0.55" />
+        <line x1="112" y1="11" x2="169" y2="11" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.3" />
+        <circle cx="182" cy="11" r="9" fill="currentColor" fillOpacity="0.15" />
       </svg>
     </div>
   );
@@ -134,16 +134,21 @@ function HomeInner() {
       document.documentElement.style.setProperty("--cursor-x", `${event.clientX}px`);
       document.documentElement.style.setProperty("--cursor-y", `${event.clientY}px`);
 
-      if (distance > 18 && now - lastTime > 70) {
-        const particle = document.createElement("span");
-        particle.className = "cursor-petal";
-        particle.style.left = `${event.clientX}px`;
-        particle.style.top = `${event.clientY}px`;
-        particle.style.setProperty("--particle-rotation", `${particleIndex * 31}deg`);
-        particleIndex += 1;
-        document.body.appendChild(particle);
-
-        window.setTimeout(() => particle.remove(), 900);
+      if (distance > 10 && now - lastTime > 45) {
+        for (let i = 0; i < 3; i++) {
+          const particle = document.createElement("span");
+          particle.className = "cursor-petal";
+          particle.style.left = `${event.clientX + (Math.random() - 0.5) * 14}px`;
+          particle.style.top = `${event.clientY + (Math.random() - 0.5) * 14}px`;
+          particle.style.setProperty("--particle-rotation", `${particleIndex * 31 + i * 55}deg`);
+          const driftX = (Math.random() - 0.5) * 32 + 10;
+          const driftY = Math.random() * 28 + 24;
+          particle.style.setProperty("--particle-dx", `${driftX}px`);
+          particle.style.setProperty("--particle-dy", `${driftY}px`);
+          particleIndex += 1;
+          document.body.appendChild(particle);
+          window.setTimeout(() => particle.remove(), 950);
+        }
         lastX = event.clientX;
         lastY = event.clientY;
         lastTime = now;
@@ -334,24 +339,24 @@ function HomeInner() {
           </div>
 
           {!groomOnly && (
-          <div className="details-grid">
-            <div className="venue-photo"><PhotoSlot name="venue" url={wedding.photos.venue} /></div>
-            <div className="venue-info">
-              <p className="eyebrow">{t(wedding.ceremony)}</p>
-              <h3>{t(wedding.venue)}</h3>
-              <p>{t(wedding.date)}</p>
-              <p>{wedding.ceremonyTime}</p>
-              <address>{t(wedding.address)}</address>
-              <ol className="venue-schedule">
-                {wedding.schedule.map((item) => (
-                  <li key={item.time}><time>{item.time}</time><span>{t(item.label)}</span></li>
-                ))}
-              </ol>
-              <a className="button" href={wedding.mapsUrl} target="_blank" rel="noreferrer">
-                {language === "en" ? "View on Google Maps" : "Xem trên Google Maps"} ↗
-              </a>
+            <div className="details-grid">
+              <div className="venue-photo"><PhotoSlot name="venue" url={wedding.photos.venue} /></div>
+              <div className="venue-info">
+                <p className="eyebrow">{t(wedding.ceremony)}</p>
+                <h3>{t(wedding.venue)}</h3>
+                <p>{t(wedding.date)}</p>
+                <p>{wedding.ceremonyTime}</p>
+                <address>{t(wedding.address)}</address>
+                <ol className="venue-schedule">
+                  {wedding.schedule.map((item) => (
+                    <li key={item.time}><time>{item.time}</time><span>{t(item.label)}</span></li>
+                  ))}
+                </ol>
+                <a className="button" href={wedding.mapsUrl} target="_blank" rel="noreferrer">
+                  {language === "en" ? "View on Google Maps" : "Xem trên Google Maps"} ↗
+                </a>
+              </div>
             </div>
-          </div>
           )}
 
           <div className="details-grid details-grid--groom">

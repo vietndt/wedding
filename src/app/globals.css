@@ -42,18 +42,18 @@ h1, h2, h3 {
   --particle-rotation: 0deg;
   position: fixed;
   z-index: 70;
-  width: 7px;
-  height: 11px;
-  margin: -5px 0 0 -3px;
+  width: 13px;
+  height: 20px;
+  margin: -10px 0 0 -6px;
   border-radius: 80% 20% 80% 20%;
-  background: rgba(192, 137, 149, .48);
+  background: rgba(192, 137, 149, .52);
   pointer-events: none;
-  animation: cursor-petal 900ms ease-out forwards;
+  animation: cursor-petal 950ms ease-out forwards;
   transform: rotate(var(--particle-rotation));
 }
 @keyframes cursor-petal {
-  0% { opacity: .8; transform: translate(0, 0) rotate(var(--particle-rotation)) scale(.7); }
-  100% { opacity: 0; transform: translate(14px, 34px) rotate(calc(var(--particle-rotation) + 220deg)) scale(.15); }
+  0% { opacity: .9; transform: translate(0, 0) rotate(var(--particle-rotation)) scale(.9); }
+  100% { opacity: 0; transform: translate(var(--particle-dx, 16px), var(--particle-dy, 40px)) rotate(calc(var(--particle-rotation) + 240deg)) scale(.1); }
 }
 
 @media (pointer: fine) {
@@ -63,8 +63,8 @@ h1, h2, h3 {
     z-index: 69;
     left: var(--cursor-x, -100px);
     top: var(--cursor-y, -100px);
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
     border: 1px solid rgba(173, 113, 128, .32);
     border-radius: 50%;
     transform: translate(-50%, -50%);
