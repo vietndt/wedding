@@ -122,7 +122,7 @@ export const wedding = {
   schedule: [
     { time: "11:00", label: { en: "Guest arrival", vi: "Đón khách" } },
     { time: "11:30", label: { en: "Ceremony", vi: "Lễ cưới" } },
-    { time: "12:30", label: { en: "Wedding reception", vi: "Tiệc mừng" } },
+    { time: "12:00", label: { en: "Wedding reception", vi: "Tiệc mừng" } },
   ],
   scheduleGroomDays: [
     {
