@@ -120,9 +120,9 @@ export const wedding = {
   ceremony: { en: "Ceremony", vi: "Lễ cưới" },
   reception: { en: "Reception", vi: "Tiệc mừng" },
   schedule: [
-    { time: "10:30", label: { en: "Guest arrival", vi: "Đón khách" } },
-    { time: "11:00", label: { en: "Ceremony", vi: "Lễ cưới" } },
-    { time: "11:30", label: { en: "Wedding reception", vi: "Tiệc mừng" } },
+    { time: "11:00", label: { en: "Guest arrival", vi: "Đón khách" } },
+    { time: "11:30", label: { en: "Ceremony", vi: "Lễ cưới" } },
+    { time: "12:30", label: { en: "Wedding reception", vi: "Tiệc mừng" } },
   ],
   scheduleGroomDays: [
     {
